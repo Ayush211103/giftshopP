@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paperly — Stationery, Gifts &amp; More</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&amp;family=Inter:wght@300;400;500;600&amp;family=DM+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#18181B;--ink2:#3F3F46;--muted:#A1A1AA;
+  --cream:#FDFAF6;--warm:#F5EFE6;--warm2:#EDE3D5;
+  --sage:#6B9E78;--sage-l:#C8DCCC;--sage-xl:#EBF3EC;
+  --rose:#D4826A;--rose-l:#F0C4B5;--rose-xl:#FDF0EB;
+  --gold:#C9A84C;--gold-l:#F0DFA8;
+  --white:#FFFFFF;
+  --r8:8px;--r16:16px;--r24:24px;--r32:32px;--r999:999px;
+  --shadow-sm:0 1px 4px rgba(0,0,0,.06);
+  --shadow-md:0 4px 20px rgba(0,0,0,.08);
+  --shadow-lg:0 12px 48px rgba(0,0,0,.12);
+  --ease:cubic-bezier(.25,.8,.25,1);
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:'Inter',sans-serif;background:var(--cream);color:var(--ink);overflow-x:hidden}
+
+/* ── LOADER ── */
+#loader{position:fixed;inset:0;background:var(--ink);z-index:9999;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;transition:opacity .6s,visibility .6s}
+#loader.gone{opacity:0;visibility:hidden}
+.loader-logo{font-family:'Cormorant Garamond',serif;font-size:2.8rem;font-weight:700;color:var(--white);letter-spacing:-1px;animation:loaderPulse 1.2s ease-in-out infinite}
+.loader-logo span{color:var(--rose-l)}
+.loader-bar{width:120px;height:2px;background:rgba(255,255,255,.15);border-radius:2px;overflow:hidden}
+.loader-fill{height:100%;background:var(--rose-l);border-radius:2px;animation:loaderFill 1.4s ease forwards}
+@keyframes loaderPulse{0%,100%{opacity:.7}50%{opacity:1}}
+@keyframes loaderFill{from{width:0}to{width:100%}}
+
+/* ── NAV ── */
+#nav{position:fixed;top:0;left:0;right:0;z-index:500;padding:0 48px;height:68px;display:flex;align-items:center;justify-content:space-between;transition:background .3s,box-shadow .3s}
+#nav.scrolled{background:rgba(253,250,246,.94);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 1px 0 rgba(0,0,0,.06)}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:1.75rem;font-weight:700;color:var(--ink);text-decoration:none;letter-spacing:-.5px;display:flex;align-items:center;gap:6px}
+.nav-logo-dot{width:7px;height:7px;border-radius:50%;background:var(--rose);display:inline-block;margin-bottom:6px}
+.nav-center{display:flex;gap:36px;list-style:none}
+.nav-center a{font-size:.875rem;font-weight:500;color:var(--ink2);text-decoration:none;letter-spacing:.2px;position:relative;padding-bottom:2px}
+.nav-center a::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1.5px;background:var(--rose);transform:scaleX(0);transform-origin:left;transition:transform .25s var(--ease)}
+.nav-center a:hover::after{transform:scaleX(1)}
+.nav-right{display:flex;align-items:center;gap:6px}
+.nav-icon-btn{width:38px;height:38px;border-radius:50%;border:none;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.05rem;transition:background .2s;position:relative}
+.nav-icon-btn:hover{background:var(--warm)}
+.nav-cart{display:flex;align-items:center;gap:8px;background:var(--ink);color:var(--white);border:none;padding:9px 20px;border-radius:var(--r999);font-family:'Inter',sans-serif;font-size:.85rem;font-weight:600;cursor:pointer;transition:all .2s;margin-left:8px}
+.nav-cart:hover{background:var(--rose);transform:translateY(-1px)}
+.cart-badge{background:var(--rose-l);color:var(--ink);border-radius:50%;width:18px;height:18px;font-size:.68rem;font-weight:700;display:flex;align-items:center;justify-content:center;min-width:18px}
+.search-bar{display:flex;align-items:center;gap:8px;background:var(--warm);border:1.5px solid transparent;border-radius:var(--r999);padding:7px 16px;font-family:'Inter',sans-serif;font-size:.85rem;color:var(--muted);cursor:text;transition:all .2s}
+.search-bar:hover{border-color:var(--warm2)}
+
+/* ── ANNOUNCEMENT BAR ── */
+.announce-bar{background:var(--ink);color:var(--white);text-align:center;font-size:.8rem;font-weight:500;padding:10px;letter-spacing:.3px;position:relative;z-index:501}
+.announce-bar span{color:var(--rose-l)}
+
+/* ── HERO ── */
+.hero{min-height:100vh;padding-top:110px;display:grid;grid-template-columns:1.05fr 1fr;gap:0;align-items:stretch;position:relative;overflow:hidden}
+.hero-left{padding:60px 56px 60px 56px;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:1}
+.hero-right{position:relative;overflow:hidden;background:var(--warm)}
+.hero-bg-pattern{position:absolute;inset:0;background-image:radial-gradient(circle,rgba(107,158,120,.12) 1px,transparent 1px);background-size:28px 28px;z-index:0}
+
+/* Animated text reveal */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.reveal.visible{opacity:1;transform:none}
+
+.hero-pill{display:inline-flex;align-items:center;gap:8px;background:var(--sage-xl);border:1px solid var(--sage-l);color:var(--sage);padding:7px 16px;border-radius:var(--r999);font-size:.78rem;font-weight:600;letter-spacing:.6px;text-transform:uppercase;margin-bottom:28px}
+.hero-pill-dot{width:6px;height:6px;border-radius:50%;background:var(--sage);animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+
+.hero-h1{font-family:'Cormorant Garamond',serif;font-size:clamp(3rem,5.5vw,5rem);font-weight:700;line-height:1.05;letter-spacing:-1.5px;margin-bottom:24px}
+.hero-h1 em{font-style:italic;color:var(--rose)}
+.hero-h1 mark{background:var(--gold-l);color:var(--ink);padding:0 4px;border-radius:4px}
+.hero-p{font-size:1.05rem;color:var(--ink2);line-height:1.75;max-width:420px;margin-bottom:40px;font-weight:300}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:56px}
+.btn-dark{background:var(--ink);color:var(--white);padding:14px 32px;border-radius:var(--r999);font-size:.9rem;font-weight:600;text-decoration:none;transition:all .25s;display:inline-flex;align-items:center;gap:10px;border:none;cursor:pointer}
+.btn-dark:hover{background:var(--rose);transform:translateY(-2px);box-shadow:0 8px 28px rgba(212,130,106,.35)}
+.btn-ghost{border:1.5px solid rgba(24,24,27,.25);color:var(--ink);padding:14px 32px;border-radius:var(--r999);font-size:.9rem;font-weight:500;text-decoration:none;transition:all .25s;display:inline-flex;align-items:center;gap:10px}
+.btn-ghost:hover{border-color:var(--ink);background:var(--ink);color:var(--white)}
+.hero-trust{display:flex;align-items:center;gap:24px;padding-top:28px;border-top:1px solid var(--warm2)}
+.trust-avatars{display:flex}
+.trust-av{width:34px;height:34px;border-radius:50%;border:2px solid var(--white);margin-left:-8px;background:var(--warm2);display:flex;align-items:center;justify-content:center;font-size:1rem}
+.trust-av:first-child{margin-left:0}
+.trust-text{font-size:.8rem;color:var(--muted)}
+.trust-text strong{color:var(--ink);font-weight:600}
+.trust-stars{color:var(--gold);font-size:.85rem;letter-spacing:1px}
+
+/* Hero right: mosaic */
+.hero-mosaic{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:3px}
+.mosaic-cell{position:relative;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;cursor:pointer;overflow:hidden;transition:transform .3s var(--ease)}
+.mosaic-cell:hover{transform:scale(1.03);z-index:2}
+.mc1{background:linear-gradient(145deg,#F2EBE3,#E8DDD0)}
+.mc2{background:linear-gradient(145deg,#E4EEE5,#D0E4D2)}
+.mc3{background:linear-gradient(145deg,#F0E8DC,#E5D8C8)}
+.mc4{background:linear-gradient(145deg,#F8EFE9,#EFE0D5)}
+.mosaic-icon{font-size:4rem;filter:drop-shadow(0 4px 12px rgba(0,0,0,.1));transition:transform .3s}
+.mosaic-cell:hover .mosaic-icon{transform:scale(1.1) rotate(-3deg)}
+.mosaic-label{background:rgba(255,255,255,.85);backdrop-filter:blur(8px);padding:6px 14px;border-radius:var(--r999);font-size:.75rem;font-weight:600;color:var(--ink)}
+.mosaic-price{font-family:'DM Mono',monospace;font-size:.7rem;color:var(--muted)}
+.mosaic-badge{position:absolute;top:12px;right:12px;background:var(--ink);color:var(--white);font-size:.65rem;font-weight:700;padding:3px 8px;border-radius:var(--r999);letter-spacing:.5px}
+.mosaic-badge.green{background:var(--sage)}
+.mosaic-badge.gold{background:var(--gold);color:var(--ink)}
+
+/* Floating card */
+.float-card{position:absolute;background:var(--white);border-radius:var(--r16);box-shadow:var(--shadow-lg);padding:12px 18px;z-index:10;animation:floatAnim 5s ease-in-out infinite}
+.fc1{bottom:24px;left:-20px;animation-delay:0s}
+.fc2{top:80px;right:-16px;animation-delay:2s}
+@keyframes floatAnim{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-12px) rotate(1deg)}}
+.float-card-inner{display:flex;align-items:center;gap:10px}
+.float-icon{font-size:1.6rem}
+.float-label{font-size:.75rem;font-weight:700;color:var(--ink);line-height:1.3}
+.float-sub{font-size:.68rem;color:var(--muted)}
+
+/* ── MARQUEE ── */
+.marquee-wrap{background:var(--ink);overflow:hidden;padding:14px 0;position:relative;z-index:1}
+.marquee-track{display:flex;gap:0;white-space:nowrap;animation:marquee 28s linear infinite}
+.marquee-item{display:inline-flex;align-items:center;gap:12px;padding:0 36px;font-size:.85rem;font-weight:500;color:rgba(255,255,255,.7);letter-spacing:.3px}
+.marquee-dot{color:var(--rose-l);font-size:1rem}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ── SECTION BASE ── */
+.sec{padding:96px 56px}
+.sec-label{font-size:.72rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--rose);margin-bottom:12px}
+.sec-h2{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,3.5vw,3rem);font-weight:700;line-height:1.15;letter-spacing:-.5px}
+.sec-h2 em{font-style:italic;color:var(--sage)}
+
+/* ── CATEGORIES ── */
+.cats-sec{background:var(--white);padding:80px 56px}
+.cats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:48px}
+.cat-tile{border-radius:var(--r24);padding:0;overflow:hidden;cursor:pointer;text-decoration:none;color:var(--ink);position:relative;aspect-ratio:3/4;display:flex;flex-direction:column;justify-content:flex-end;transition:transform .3s var(--ease),box-shadow .3s}
+.cat-tile:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg)}
+.cat-tile-bg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:5rem;padding-bottom:30px;transition:transform .4s var(--ease)}
+.cat-tile:hover .cat-tile-bg{transform:scale(1.08)}
+.ct1{background:linear-gradient(160deg,#EBF3EC,#C8DCCC)}
+.ct2{background:linear-gradient(160deg,#FDF0EB,#F0C4B5)}
+.ct3{background:linear-gradient(160deg,#EDE3D5,#D4C5B0)}
+.ct4{background:linear-gradient(160deg,#F0EAE0,#E0D2C0)}
+.cat-tile-footer{position:relative;z-index:1;background:rgba(255,255,255,.88);backdrop-filter:blur(10px);padding:16px 20px;border-top:1px solid rgba(255,255,255,.5)}
+.cat-tile-name{font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:700}
+.cat-tile-count{font-size:.75rem;color:var(--muted);margin-top:2px}
+.cat-tile-arrow{position:absolute;right:16px;top:50%;transform:translateY(-50%);opacity:0;transition:opacity .2s,right .2s;font-size:1rem}
+.cat-tile:hover .cat-tile-arrow{opacity:1;right:12px}
+
+/* ── PRODUCT GRID ── */
+.products-sec{padding:80px 56px}
+.products-toolbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:36px;flex-wrap:wrap;gap:16px}
+.filter-group{display:flex;gap:8px;flex-wrap:wrap}
+.ftab{padding:8px 20px;border-radius:var(--r999);border:1.5px solid var(--warm2);background:transparent;font-family:'Inter',sans-serif;font-size:.82rem;font-weight:500;color:var(--muted);cursor:pointer;transition:all .2s}
+.ftab:hover,.ftab.on{background:var(--ink);color:var(--white);border-color:var(--ink)}
+.sort-select{padding:8px 16px;border-radius:var(--r999);border:1.5px solid var(--warm2);background:var(--white);font-family:'Inter',sans-serif;font-size:.82rem;color:var(--ink2);outline:none;cursor:pointer}
+.pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.pcard{border-radius:var(--r24);overflow:hidden;background:var(--white);cursor:pointer;position:relative;transition:transform .3s var(--ease),box-shadow .3s;box-shadow:var(--shadow-sm)}
+.pcard:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg)}
+.pcard-img{height:240px;position:relative;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;overflow:hidden}
+.pcard-img-icon{font-size:4.5rem;transition:transform .4s var(--ease);filter:drop-shadow(0 6px 16px rgba(0,0,0,.1))}
+.pcard:hover .pcard-img-icon{transform:scale(1.1) translateY(-4px)}
+.pcard-sub{font-size:.72rem;color:var(--muted);font-weight:500}
+.pcard-badge{position:absolute;top:12px;left:12px;font-size:.65rem;font-weight:700;padding:4px 10px;border-radius:var(--r999);letter-spacing:.6px;text-transform:uppercase}
+.b-new{background:var(--sage);color:var(--white)}
+.b-hot{background:var(--rose);color:var(--white)}
+.b-sale{background:var(--gold);color:var(--ink)}
+.b-ltd{background:var(--ink);color:var(--white)}
+.pcard-wish{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.85);backdrop-filter:blur(6px);border:none;cursor:pointer;font-size:.95rem;display:flex;align-items:center;justify-content:center;transition:transform .2s,background .2s}
+.pcard-wish:hover{transform:scale(1.15);background:var(--white)}
+.pcard-info{padding:18px 20px 20px}
+.pcard-cat{font-size:.68rem;text-transform:uppercase;letter-spacing:.9px;color:var(--muted);font-weight:600;margin-bottom:5px}
+.pcard-name{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:600;line-height:1.3;margin-bottom:6px}
+.pcard-rating{display:flex;align-items:center;gap:4px;margin-bottom:12px}
+.stars{color:var(--gold);font-size:.75rem;letter-spacing:1px}
+.rcount{font-size:.72rem;color:var(--muted)}
+.pcard-bottom{display:flex;align-items:center;justify-content:space-between}
+.pcard-price{font-size:1.1rem;font-weight:700;color:var(--ink)}
+.pcard-orig{font-size:.78rem;color:var(--muted);text-decoration:line-through;margin-left:5px;font-weight:400}
+.pcard-saving{font-size:.7rem;color:var(--sage);font-weight:600;margin-left:5px}
+.add-btn{width:36px;height:36px;border-radius:50%;background:var(--ink);color:var(--white);border:none;cursor:pointer;font-size:1.2rem;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.add-btn:hover{background:var(--rose);transform:scale(1.1)}
+.quick-view{position:absolute;bottom:0;left:0;right:0;background:rgba(24,24,27,.88);backdrop-filter:blur(6px);color:var(--white);text-align:center;font-size:.8rem;font-weight:600;padding:12px;opacity:0;transition:opacity .25s;letter-spacing:.3px}
+.pcard:hover .quick-view{opacity:1}
+.load-more-wrap{text-align:center;margin-top:48px}
+
+/* ── FEATURE STRIP ── */
+.feature-strip{background:var(--warm);padding:56px;display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--warm2);border-bottom:1px solid var(--warm2)}
+.feat-item{padding:20px 32px;display:flex;align-items:flex-start;gap:16px;border-right:1px solid var(--warm2)}
+.feat-item:last-child{border-right:none}
+.feat-icon-wrap{width:44px;height:44px;border-radius:var(--r16);background:var(--white);display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0;box-shadow:var(--shadow-sm)}
+.feat-title{font-weight:600;font-size:.9rem;margin-bottom:4px}
+.feat-desc{font-size:.78rem;color:var(--muted);line-height:1.5}
+
+/* ── GIFTING SECTION ── */
+.gift-sec{padding:96px 56px;background:var(--ink);color:var(--white);position:relative;overflow:hidden}
+.gift-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;position:relative;z-index:1}
+.gift-blob{position:absolute;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(212,130,106,.2),transparent 70%);top:50%;right:0;transform:translateY(-50%);pointer-events:none}
+.gift-label{font-size:.72rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--rose-l);margin-bottom:12px}
+.gift-h2{font-family:'Cormorant Garamond',serif;font-size:clamp(2.2rem,4vw,3.4rem);font-weight:700;line-height:1.1;letter-spacing:-.5px;margin-bottom:20px}
+.gift-h2 em{font-style:italic;color:var(--rose-l)}
+.gift-p{color:rgba(255,255,255,.6);line-height:1.75;margin-bottom:36px;font-weight:300;font-size:.95rem}
+.gift-list{list-style:none;display:flex;flex-direction:column;gap:12px;margin-bottom:40px}
+.gift-list li{display:flex;align-items:center;gap:12px;font-size:.9rem;color:rgba(255,255,255,.8)}
+.gift-check{width:22px;height:22px;border-radius:50%;background:rgba(107,158,120,.2);border:1px solid rgba(107,158,120,.4);display:flex;align-items:center;justify-content:center;font-size:.7rem;flex-shrink:0}
+.btn-light{background:var(--white);color:var(--ink);padding:14px 32px;border-radius:var(--r999);font-size:.9rem;font-weight:600;text-decoration:none;transition:all .25s;display:inline-flex;align-items:center;gap:10px}
+.btn-light:hover{background:var(--rose-l);transform:translateY(-2px)}
+.gift-boxes{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.gift-box{border-radius:var(--r24);padding:28px;display:flex;flex-direction:column;align-items:flex-start;gap:10px;cursor:pointer;transition:transform .25s}
+.gift-box:hover{transform:translateY(-4px)}
+.gb1{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}
+.gb2{background:rgba(212,130,106,.12);border:1px solid rgba(212,130,106,.2)}
+.gb3{background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.2);grid-column:1/3}
+.gift-box-icon{font-size:2.2rem}
+.gift-box-name{font-weight:600;font-size:.9rem;color:var(--white)}
+.gift-box-price{font-family:'DM Mono',monospace;font-size:.8rem;color:rgba(255,255,255,.5)}
+.gift-box-tag{font-size:.68rem;font-weight:700;padding:3px 8px;border-radius:var(--r999);letter-spacing:.5px;text-transform:uppercase}
+.gt-pop{background:var(--rose);color:var(--white)}
+.gt-val{background:var(--gold);color:var(--ink)}
+
+/* ── INSTAGRAM / LOOKBOOK ── */
+.look-sec{padding:80px 56px}
+.look-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:48px}
+.look-item{border-radius:var(--r16);overflow:hidden;aspect-ratio:1;position:relative;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:3rem;transition:transform .3s}
+.look-item:hover{transform:scale(1.04)}
+.look-item:nth-child(3){grid-row:span 2;aspect-ratio:auto;border-radius:var(--r24)}
+.li1{background:linear-gradient(135deg,#EBF3EC,#C8DCCC)}
+.li2{background:linear-gradient(135deg,#FDF0EB,#F0C4B5)}
+.li3{background:linear-gradient(135deg,#F5EFE6,#E8DDD0);display:flex;flex-direction:column;gap:12px}
+.li4{background:linear-gradient(135deg,#F0EAE0,#E0D2C0)}
+.li5{background:linear-gradient(135deg,#EDE3D5,#D4C5B0)}
+.li6{background:linear-gradient(135deg,#E4EEE5,#D0E4D2)}
+.li7{background:linear-gradient(135deg,#F8EFE9,#EFE0D5)}
+.look-overlay{position:absolute;inset:0;background:rgba(24,24,27,.4);opacity:0;transition:opacity .25s;display:flex;align-items:center;justify-content:center;color:var(--white);font-size:1.5rem;font-family:'Inter',sans-serif;font-size:.8rem;font-weight:600;gap:6px}
+.look-item:hover .look-overlay{opacity:1}
+
+/* ── TESTIMONIALS ── */
+.testi-sec{background:var(--white);padding:80px 56px}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px}
+.tcard{border-radius:var(--r24);padding:32px;background:var(--cream);border:1px solid var(--warm2);transition:transform .25s,box-shadow .25s}
+.tcard:hover{transform:translateY(-4px);box-shadow:var(--shadow-md)}
+.tcard-stars{color:var(--gold);font-size:.9rem;letter-spacing:2px;margin-bottom:16px}
+.tcard-q{font-size:.95rem;line-height:1.75;color:var(--ink2);margin-bottom:24px;font-style:italic;font-family:'Cormorant Garamond',serif;font-size:1.05rem}
+.tcard-author{display:flex;align-items:center;gap:12px}
+.tcard-av{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0}
+.tav1{background:var(--sage-xl)}
+.tav2{background:var(--rose-xl)}
+.tav3{background:var(--warm)}
+.tcard-name{font-weight:600;font-size:.875rem}
+.tcard-meta{font-size:.72rem;color:var(--muted);margin-top:2px}
+.verified{color:var(--sage);font-size:.65rem;font-weight:700;margin-left:4px}
+
+/* ── NEWSLETTER ── */
+.nl-sec{padding:80px 56px;background:linear-gradient(135deg,#EBF3EC,#D8EAD9)}
+.nl-inner{max-width:560px;margin:0 auto;text-align:center}
+.nl-icon{font-size:2.8rem;margin-bottom:16px}
+.nl-h2{font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:700;margin-bottom:10px;letter-spacing:-.3px}
+.nl-p{color:var(--ink2);font-size:.95rem;margin-bottom:28px;line-height:1.6}
+.nl-form{display:flex;gap:10px;max-width:420px;margin:0 auto}
+.nl-input{flex:1;padding:13px 20px;border-radius:var(--r999);border:1.5px solid rgba(0,0,0,.1);background:var(--white);font-family:'Inter',sans-serif;font-size:.9rem;outline:none;transition:border-color .2s}
+.nl-input:focus{border-color:var(--sage)}
+.nl-btn{padding:13px 24px;border-radius:var(--r999);background:var(--ink);color:var(--white);border:none;font-family:'Inter',sans-serif;font-size:.9rem;font-weight:600;cursor:pointer;white-space:nowrap;transition:background .2s}
+.nl-btn:hover{background:var(--sage)}
+.nl-note{font-size:.75rem;color:var(--muted);margin-top:12px}
+
+/* ── FOOTER ── */
+footer{background:var(--ink);color:rgba(255,255,255,.7);padding:72px 56px 36px}
+.footer-top{display:grid;grid-template-columns:1.8fr 1fr 1fr 1fr;gap:56px;margin-bottom:56px}
+.f-logo{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:700;color:var(--white);letter-spacing:-.5px;display:flex;align-items:center;gap:6px;margin-bottom:14px}
+.f-logo-dot{width:7px;height:7px;border-radius:50%;background:var(--rose-l);margin-bottom:6px}
+.f-desc{font-size:.85rem;line-height:1.7;margin-bottom:24px}
+.f-socials{display:flex;gap:10px}
+.f-social{width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;font-size:.85rem;text-decoration:none;transition:border-color .2s,background .2s}
+.f-social:hover{border-color:var(--rose-l);background:rgba(240,196,181,.1)}
+.f-col-h{font-size:.78rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--white);margin-bottom:18px}
+.f-links{list-style:none}
+.f-links li{margin-bottom:11px}
+.f-links a{font-size:.85rem;color:rgba(255,255,255,.5);text-decoration:none;transition:color .2s}
+.f-links a:hover{color:var(--rose-l)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.08);padding-top:28px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.f-copy{font-size:.78rem;color:rgba(255,255,255,.3)}
+.f-payments{display:flex;gap:8px}
+.f-pay{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:6px;padding:4px 10px;font-size:.68rem;font-weight:700;color:rgba(255,255,255,.5);letter-spacing:.5px}
+
+/* ── CART DRAWER ── */
+.cart-overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:800;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s;backdrop-filter:blur(3px)}
+.cart-overlay.open{opacity:1;visibility:visible}
+.cart-drawer{position:fixed;top:0;right:-460px;bottom:0;width:440px;background:var(--white);z-index:801;transition:right .4s var(--ease);display:flex;flex-direction:column;box-shadow:-8px 0 48px rgba(0,0,0,.12)}
+.cart-drawer.open{right:0}
+.cart-head{padding:24px 28px;border-bottom:1px solid var(--warm2);display:flex;justify-content:space-between;align-items:center}
+.cart-title-d{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:700}
+.cart-close-btn{width:36px;height:36px;border-radius:50%;background:var(--warm);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1rem;transition:background .2s}
+.cart-close-btn:hover{background:var(--warm2)}
+.cart-body{flex:1;overflow-y:auto;padding:24px 28px}
+.cart-empty-state{text-align:center;padding:60px 0;color:var(--muted)}
+.ces-icon{font-size:3rem;margin-bottom:12px}
+.ces-txt{font-size:.9rem;margin-bottom:6px;color:var(--ink2)}
+.ces-sub{font-size:.8rem}
+.cart-item-d{display:flex;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--warm2)}
+.ci-img{width:60px;height:60px;border-radius:var(--r16);background:var(--warm);display:flex;align-items:center;justify-content:center;font-size:1.8rem;flex-shrink:0}
+.ci-info{flex:1}
+.ci-name{font-weight:600;font-size:.875rem;line-height:1.3;margin-bottom:3px}
+.ci-price{font-size:.8rem;color:var(--muted)}
+.ci-qty{display:flex;align-items:center;gap:8px;margin-top:8px}
+.qty-btn{width:26px;height:26px;border-radius:50%;border:1px solid var(--warm2);background:var(--white);cursor:pointer;font-size:.9rem;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.qty-btn:hover{background:var(--ink);color:var(--white);border-color:var(--ink)}
+.qty-num{font-size:.85rem;font-weight:600;min-width:20px;text-align:center}
+.ci-del{background:none;border:none;cursor:pointer;color:var(--muted);font-size:.85rem;padding:4px;transition:color .2s;margin-left:auto}
+.ci-del:hover{color:var(--rose)}
+.cart-foot{padding:24px 28px;border-top:1px solid var(--warm2)}
+.cart-summary{display:flex;flex-direction:column;gap:8px;margin-bottom:16px}
+.cs-row{display:flex;justify-content:space-between;font-size:.875rem;color:var(--muted)}
+.cs-row.total{font-weight:700;font-size:1.05rem;color:var(--ink);padding-top:10px;border-top:1px solid var(--warm2);margin-top:4px}
+.checkout-d{width:100%;padding:15px;border-radius:var(--r999);background:var(--ink);color:var(--white);border:none;font-family:'Inter',sans-serif;font-size:.95rem;font-weight:600;cursor:pointer;transition:background .2s;display:flex;align-items:center;justify-content:center;gap:8px}
+.checkout-d:hover{background:var(--rose)}
+.cart-secure{text-align:center;margin-top:10px;font-size:.72rem;color:var(--muted);display:flex;align-items:center;justify-content:center;gap:5px}
+
+/* ── QUICK VIEW MODAL ── */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:900;opacity:0;visibility:hidden;transition:all .3s;backdrop-filter:blur(4px)}
+.modal-overlay.open{opacity:1;visibility:visible}
+.modal-box{position:fixed;top:50%;left:50%;transform:translate(-50%,-48%);width:min(740px,90vw);background:var(--white);border-radius:var(--r24);z-index:901;padding:40px;transition:transform .35s var(--ease);box-shadow:0 24px 80px rgba(0,0,0,.2)}
+.modal-overlay.open .modal-box{transform:translate(-50%,-50%)}
+.modal-grid{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start}
+.modal-img{border-radius:var(--r24);background:var(--warm);height:280px;display:flex;align-items:center;justify-content:center;font-size:6rem}
+.modal-close{position:absolute;top:16px;right:16px;width:34px;height:34px;border-radius:50%;background:var(--warm);border:none;cursor:pointer;font-size:.9rem;display:flex;align-items:center;justify-content:center}
+.modal-close:hover{background:var(--warm2)}
+.modal-cat{font-size:.72rem;text-transform:uppercase;letter-spacing:1px;color:var(--muted);font-weight:600;margin-bottom:8px}
+.modal-name{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:700;line-height:1.2;margin-bottom:10px}
+.modal-rating{display:flex;align-items:center;gap:6px;margin-bottom:16px;font-size:.8rem;color:var(--muted)}
+.modal-price{font-size:1.6rem;font-weight:700;margin-bottom:16px;display:flex;align-items:baseline;gap:8px}
+.modal-orig{font-size:1rem;color:var(--muted);text-decoration:line-through}
+.modal-desc{font-size:.875rem;line-height:1.7;color:var(--ink2);margin-bottom:20px}
+.modal-qty-row{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.mqty-wrap{display:flex;align-items:center;gap:10px;background:var(--warm);border-radius:var(--r999);padding:6px 12px}
+.modal-add{flex:1;padding:13px;border-radius:var(--r999);background:var(--ink);color:var(--white);border:none;font-family:'Inter',sans-serif;font-weight:600;font-size:.9rem;cursor:pointer;transition:background .2s}
+.modal-add:hover{background:var(--rose)}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--ink);color:var(--white);padding:12px 22px;border-radius:var(--r999);font-size:.85rem;font-weight:500;z-index:999;opacity:0;transition:all .35s var(--ease);display:flex;align-items:center;gap:8px;white-space:nowrap;box-shadow:var(--shadow-lg)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast-icon{font-size:1rem}
+
+/* ── SCROLL PROGRESS ── */
+.progress-bar{position:fixed;top:0;left:0;height:2px;background:var(--rose);z-index:9999;transition:width .1s linear;width:0}
+
+/* ── BACK TO TOP ── */
+.btt{position:fixed;bottom:28px;right:28px;width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--white);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.1rem;box-shadow:var(--shadow-md);z-index:400;opacity:0;transform:translateY(12px);transition:all .3s;pointer-events:none}
+.btt.visible{opacity:1;transform:none;pointer-events:all}
+.btt:hover{background:var(--rose)}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1100px){
+  .hero{grid-template-columns:1fr;min-height:auto}
+  .hero-right{height:420px}
+  .pgrid{grid-template-columns:repeat(3,1fr)}
+  .cats-grid{grid-template-columns:repeat(2,1fr)}
+  .footer-top{grid-template-columns:1fr 1fr;gap:36px}
+}
+@media(max-width:768px){
+  #nav{padding:0 20px}
+  .nav-center{display:none}
+  .sec,.cats-sec,.products-sec,.look-sec,.testi-sec,.gift-sec,.nl-sec{padding:56px 20px}
+  .hero-left{padding:40px 20px}
+  .hero-mosaic{display:none}
+  .hero{grid-template-columns:1fr}
+  .pgrid{grid-template-columns:repeat(2,1fr);gap:14px}
+  .testi-grid{grid-template-columns:1fr}
+  .feature-strip{grid-template-columns:1fr 1fr;padding:40px 20px}
+  .feat-item{border-right:none;border-bottom:1px solid var(--warm2);padding:16px}
+  .feat-item:last-child,.feat-item:nth-child(2){border-bottom:none}
+  .gift-grid{grid-template-columns:1fr}
+  .look-grid{grid-template-columns:repeat(3,1fr)}
+  .footer-top{grid-template-columns:1fr 1fr;gap:24px;padding:0 20px}
+  footer{padding:48px 20px 28px}
+  .modal-grid{grid-template-columns:1fr}
+  .modal-img{height:200px}
+  .nl-form{flex-direction:column}
+  .cart-drawer{width:100%;right:-100%}
+}
+</style>
+</head>
+<body>
+
+<!-- PROGRESS BAR -->
+<div class="progress-bar" id="progress"></div>
+
+<!-- LOADER -->
+<div id="loader" class="gone">
+  <div class="loader-logo">Paper<span>ly</span></div>
+  <div class="loader-bar"><div class="loader-fill"></div></div>
+</div>
+
+<!-- ANNOUNCE BAR -->
+<div class="announce-bar">🎁 Free shipping on orders above <span>₹799</span> &nbsp;·&nbsp; Use code <span>PAPERLY10</span> for 10% off your first order</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-logo"><span class="nav-logo-dot"></span>Paperly</a>
+  <ul class="nav-center">
+    <li><a href="#cats">Shop</a></li>
+    <li><a href="#products">New In</a></li>
+    <li><a href="#gifts">Gift Sets</a></li>
+    <li><a href="#look">Lookbook</a></li>
+    <li><a href="#about">About</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="search-bar">🔍 &nbsp;Search...</div>
+    <button class="nav-icon-btn" title="Wishlist">🤍</button>
+    <button class="nav-icon-btn" title="Account">👤</button>
+    <button class="nav-cart" onclick="toggleCart()">🛒 Cart <span class="cart-badge" id="cartBadge">0</span></button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-left">
+    <div class="hero-pill reveal visible"><span class="hero-pill-dot"></span> New Collection — Monsoon 2026</div>
+    <h1 class="hero-h1 reveal visible">Gifts that feel<br><em>genuinely</em><br><mark>personal</mark></h1>
+    <p class="hero-p reveal visible">Stationery, lunchboxes, and bottles curated for people who believe everyday things deserve a little beauty.</p>
+    <div class="hero-actions reveal visible">
+      <a href="#products" class="btn-dark">Shop Collection →</a>
+      <a href="#gifts" class="btn-ghost">View Gift Sets</a>
+    </div>
+    <div class="hero-trust reveal visible">
+      <div class="trust-avatars">
+        <div class="trust-av">👩</div>
+        <div class="trust-av">👨</div>
+        <div class="trust-av">👩</div>
+        <div class="trust-av">👦</div>
+      </div>
+      <div>
+        <div class="trust-stars">★★★★★</div>
+        <div class="trust-text"><strong>12,000+</strong> happy customers across India</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-mosaic">
+      <div class="mosaic-cell mc1" onclick="openModal(0)">
+        <span class="mosaic-badge green">NEW</span>
+        <div class="mosaic-icon">📓</div>
+        <div class="mosaic-label">Wildflower Journal</div>
+        <div class="mosaic-price">₹449</div>
+      </div>
+      <div class="mosaic-cell mc2" onclick="openModal(2)">
+        <span class="mosaic-badge">BESTSELLER</span>
+        <div class="mosaic-icon">🍱</div>
+        <div class="mosaic-label">Sage Lunchbox</div>
+        <div class="mosaic-price">₹899</div>
+      </div>
+      <div class="mosaic-cell mc3" onclick="openModal(3)">
+        <span class="mosaic-badge gold">SALE</span>
+        <div class="mosaic-icon">💧</div>
+        <div class="mosaic-label">Blush Bottle</div>
+        <div class="mosaic-price">₹749</div>
+      </div>
+      <div class="mosaic-cell mc4" onclick="openModal(4)">
+        <span class="mosaic-badge green">HOT</span>
+        <div class="mosaic-icon">🎁</div>
+        <div class="mosaic-label">Gift Bundle</div>
+        <div class="mosaic-price">₹1,299</div>
+      </div>
+    </div>
+    <!-- Floating cards -->
+    <div class="float-card fc1">
+      <div class="float-card-inner">
+        <div class="float-icon">🚀</div>
+        <div><div class="float-label">Express Delivery</div><div class="float-sub">2–4 days pan India</div></div>
+      </div>
+    </div>
+    <div class="float-card fc2">
+      <div class="float-card-inner">
+        <div class="float-icon">⭐</div>
+        <div><div class="float-label">4.8 / 5 Rating</div><div class="float-sub">3,200+ reviews</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track" id="marquee"><span class="marquee-item">✏️ Stationery<span class="marquee-dot">◆</span></span><span class="marquee-item">🍱 Lunchboxes<span class="marquee-dot">◆</span></span><span class="marquee-item">💧 Bottles<span class="marquee-dot">◆</span></span><span class="marquee-item">🎁 Gift Sets<span class="marquee-dot">◆</span></span><span class="marquee-item">🌿 Eco-Friendly<span class="marquee-dot">◆</span></span><span class="marquee-item">⭐ 4.8 Rated<span class="marquee-dot">◆</span></span><span class="marquee-item">🚀 Ships pan-India<span class="marquee-dot">◆</span></span><span class="marquee-item">💌 Gift Wrapping<span class="marquee-dot">◆</span></span><span class="marquee-item">🔁 Easy Returns<span class="marquee-dot">◆</span></span><span class="marquee-item">✏️ Stationery<span class="marquee-dot">◆</span></span><span class="marquee-item">🍱 Lunchboxes<span class="marquee-dot">◆</span></span><span class="marquee-item">💧 Bottles<span class="marquee-dot">◆</span></span><span class="marquee-item">🎁 Gift Sets<span class="marquee-dot">◆</span></span><span class="marquee-item">🌿 Eco-Friendly<span class="marquee-dot">◆</span></span><span class="marquee-item">⭐ 4.8 Rated<span class="marquee-dot">◆</span></span><span class="marquee-item">🚀 Ships pan-India<span class="marquee-dot">◆</span></span><span class="marquee-item">💌 Gift Wrapping<span class="marquee-dot">◆</span></span><span class="marquee-item">🔁 Easy Returns<span class="marquee-dot">◆</span></span><span class="marquee-item">✏️ Stationery<span class="marquee-dot">◆</span></span><span class="marquee-item">🍱 Lunchboxes<span class="marquee-dot">◆</span></span><span class="marquee-item">💧 Bottles<span class="marquee-dot">◆</span></span><span class="marquee-item">🎁 Gift Sets<span class="marquee-dot">◆</span></span><span class="marquee-item">🌿 Eco-Friendly<span class="marquee-dot">◆</span></span><span class="marquee-item">⭐ 4.8 Rated<span class="marquee-dot">◆</span></span><span class="marquee-item">🚀 Ships pan-India<span class="marquee-dot">◆</span></span><span class="marquee-item">💌 Gift Wrapping<span class="marquee-dot">◆</span></span><span class="marquee-item">🔁 Easy Returns<span class="marquee-dot">◆</span></span><span class="marquee-item">✏️ Stationery<span class="marquee-dot">◆</span></span><span class="marquee-item">🍱 Lunchboxes<span class="marquee-dot">◆</span></span><span class="marquee-item">💧 Bottles<span class="marquee-dot">◆</span></span><span class="marquee-item">🎁 Gift Sets<span class="marquee-dot">◆</span></span><span class="marquee-item">🌿 Eco-Friendly<span class="marquee-dot">◆</span></span><span class="marquee-item">⭐ 4.8 Rated<span class="marquee-dot">◆</span></span><span class="marquee-item">🚀 Ships pan-India<span class="marquee-dot">◆</span></span><span class="marquee-item">💌 Gift Wrapping<span class="marquee-dot">◆</span></span><span class="marquee-item">🔁 Easy Returns<span class="marquee-dot">◆</span></span></div>
+</div>
+
+<!-- CATEGORIES -->
+<section class="cats-sec" id="cats">
+  <div class="sec-label">Browse</div>
+  <h2 class="sec-h2">Shop by <em>category</em></h2>
+  <div class="cats-grid">
+    <a class="cat-tile" href="#products" onclick="filterByKey('Stationery')">
+      <div class="cat-tile-bg ct1">✏️</div>
+      <div class="cat-tile-footer">
+        <div class="cat-tile-name">Stationery</div>
+        <div class="cat-tile-count">86 products</div>
+        <span class="cat-tile-arrow">→</span>
+      </div>
+    </a>
+    <a class="cat-tile" href="#products" onclick="filterByKey('Gifts')">
+      <div class="cat-tile-bg ct2">🎁</div>
+      <div class="cat-tile-footer">
+        <div class="cat-tile-name">Gift Sets</div>
+        <div class="cat-tile-count">34 curated sets</div>
+        <span class="cat-tile-arrow">→</span>
+      </div>
+    </a>
+    <a class="cat-tile" href="#products" onclick="filterByKey('Lunchbox')">
+      <div class="cat-tile-bg ct3">🍱</div>
+      <div class="cat-tile-footer">
+        <div class="cat-tile-name">Lunchboxes</div>
+        <div class="cat-tile-count">52 styles</div>
+        <span class="cat-tile-arrow">→</span>
+      </div>
+    </a>
+    <a class="cat-tile" href="#products" onclick="filterByKey('Bottle')">
+      <div class="cat-tile-bg ct4">💧</div>
+      <div class="cat-tile-footer">
+        <div class="cat-tile-name">Bottles</div>
+        <div class="cat-tile-count">41 designs</div>
+        <span class="cat-tile-arrow">→</span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products-sec" id="products">
+  <div class="products-toolbar">
+    <div>
+      <div class="sec-label">Our Picks</div>
+      <h2 class="sec-h2" style="font-size:1.8rem">Trending right <em>now</em></h2>
+    </div>
+    <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+      <div class="filter-group" id="filterGroup">
+        <button class="ftab on" onclick="setFilter(this,'All')">All</button>
+        <button class="ftab" onclick="setFilter(this,'Stationery')">Stationery</button>
+        <button class="ftab" onclick="setFilter(this,'Lunchbox')">Lunchbox</button>
+        <button class="ftab" onclick="setFilter(this,'Bottle')">Bottle</button>
+        <button class="ftab" onclick="setFilter(this,'Gifts')">Gifts</button>
+      </div>
+      <select class="sort-select" onchange="sortProducts(this.value)">
+        <option value="default">Sort: Featured</option>
+        <option value="priceLow">Price: Low to High</option>
+        <option value="priceHigh">Price: High to Low</option>
+        <option value="rating">Top Rated</option>
+      </select>
+    </div>
+  </div>
+  <div class="pgrid" id="pgrid"><div class="pcard">
+      <div class="pcard-img" style="background:#EBF3EC">
+        <span class="pcard-badge b-new">NEW</span>
+        <div class="pcard-img-icon">📓</div>
+        <div class="pcard-sub">Stationery</div>
+        <button class="pcard-wish" onclick="toggleWish(this)" title="Wishlist">🤍</button>
+      </div>
+      <div class="quick-view" onclick="openModal(0)">Quick View →</div>
+      <div class="pcard-info">
+        <div class="pcard-cat">Stationery</div>
+        <div class="pcard-name">Wildflower Journal</div>
+        <div class="pcard-rating"><span class="stars">★★★★★</span><span class="rcount">4.8 (214)</span></div>
+        <div class="pcard-bottom">
+          <div class="pcard-price">₹449</div>
+          <button class="add-btn" onclick="addToCart(0)" title="Add to cart">+</button>
+        </div>
+      </div>
+    </div><div class="pcard">
+      <div class="pcard-img" style="background:#FDF0EB">
+        <span class="pcard-badge b-sale">SALE</span>
+        <div class="pcard-img-icon">🖊️</div>
+        <div class="pcard-sub">Stationery</div>
+        <button class="pcard-wish" onclick="toggleWish(this)" title="Wishlist">🤍</button>
+      </div>
+      <div class="quick-view" onclick="openModal(1)">Quick View →</div>
+      <div class="pcard-info">
+        <div class="pcard-cat">Stationery</div>
+        <div class="pcard-name">Pastel Pen Set (6pc)</div>
+        <div class="pcard-rating"><span class="stars">★★★★★</span><span class="rcount">4.7 (389)</span></div>
+        <div class="pcard-bottom">
+          <div class="pcard-price">₹299<span class="pcard-orig">₹349</span><span class="pcard-saving">-14%</span></div>
+          <button class="add-btn" onclick="addToCart(1)" title="Add to cart">+</button>
+        </div>
+      </div>
+    </div><div class="pcard">
+      <div class="pcard-img" style="background:#D0E4D2">
+        <span class="pcard-badge b-hot">HOT</span>
+        <div class="pcard-img-icon">🍱</div>
+        <div class="pcard-sub">Lunchbox</div>
+        <button class="pcard-wish" onclick="toggleWish(this)" title="Wishlist">🤍</button>
+      </div>
+      <div class="quick-view" onclick="openModal(2)">Quick View →</div>
+      <div class="pcard-info">
+        <div class="pcard-cat">Lunchbox</div>
+        <div class="pcard-name">Sage Lunchbox 2-Tier</div>
+        <div class="pcard-rating"><span class="stars">★★★★★</span><span class="rcount">4.9 (631)</span></div>
+        <div class="pcard-bottom">
+          <div class="pcard-price">₹899<span class="pcard-orig">₹1099</span><span class="pcard-saving">-18%</span></div>
+          <button class="add-btn" onclick="addToCart(2)" title="Add to cart">+</button>
+        </div>
+      </div>
+    </div><div class="pcard">
+      <div class="pcard-img" style="background:#F0C4B5">
+        <span class="pcard-badge b-new">NEW</span>
+        <div class="pcard-img-icon">💧</div>
+        <div class="pcard-sub">Bottle</div>
+        <button class="pcard-wish" onclick="toggleWish(this)" title="Wishlist">🤍</button>
+      </div>
+      <div class="quick-view" onclick="openModal(3)">Quick View →</div>
+      <div class="pcard-info">
+        <div class="pcard-cat">Bottle</div>
+        <div class="pcard-name">Blush Water Bottle 750ml</div>
+        <div class="pcard-rating"><span class="stars">★★★★★</span><span class="rcount">4.8 (298)</span></div>
+        <div class="pcard-bottom">
+          <div class="pcard-price">₹749</div>
+          <button class="add-btn" onclick="addToCart(3)" title="Add to cart">+</button>
+        </div>
+      </div>
+    </div><div class="pcard">
+      <div class="pcard-img" style="background:#EDE3D5">
+        <span class="pcard-badge b-hot">HOT</span>
+        <div class="pcard-img-icon">🎁</div>
+        <div class="pcard-sub">Gifts</div>
+        <button class="pcard-wish" onclick="toggleWish(this)" title="Wishlist">🤍</button>
+      </div>
+      <div class="quick-view" onclick="openModal(4)">Quick View →</div>
+      <div class="pcard-info">
+        <div class="pcard-cat">Gifts</div>
+        <div class="pcard-name">Study Buddy Gift Set</div>
+        <div class="pcard-rating"><span class="stars">★★★★★</span><span class="rcount">5 (182)</span></div>
+        <div class="pcard-bottom">
+          <div class="pcard-price">₹1299<span class="pcard-orig">₹1599</span><span class="pcard-saving">-19%</span></div>
+          <button class="add-btn" onclick="addToCart(4)" title="Add to cart">+</button>
+        </div>
+      </div>
+    </div><div class="pcard">
+      <div class="pcard-img" style="background:#FFF5E0">
+        
+        <div class="pcard-img-icon">📌</div>
+        <div class="pcard-sub">Stationery</div>
+        <button class="pcard-wish" onclick="toggleWish(this)" title="Wishlist">🤍</button>
+      </div>
+      <div class="quick-view" onclick="openModal(5)">Quick View →</div>
+      <div class="pcard-info">
+        <div class="pcard-cat">Stationery</div>
+        <div class="pcard-name">Mini Sticky Notes (8-pack)</div>
+        <div class="pcard-rating"><span class="stars">★★★★★</span><span class="rcount">4.6 (451)</span></div>
+        <div class="pcard-bottom">
+          <div class="pcard-price">₹199</div>
+          <button class="add-btn" onclick="addToCart(5)" title="Add to cart">+</button>
+        </div>
+      </div>
+    </div><div class="pcard">
+      <div class="pcard-img" style="background:#E4EEE5">
+        <span class="pcard-badge b-new">NEW</span>
+        <div class="pcard-img-icon">☕</div>
+        <div class="pcard-sub">Bottle</div>
+        <button class="pcard-wish" onclick="toggleWish(this)" title="Wishlist">🤍</button>
+      </div>
+      <div class="quick-view" onclick="openModal(6)">Quick View →</div>
+      <div class="pcard-info">
+        <div class="pcard-cat">Bottle</div>
+        <div class="pcard-name">Ceramic Coffee Tumbler</div>
+        <div class="pcard-rating"><span class="stars">★★★★★</span><span class="rcount">4.7 (143)</span></div>
+        <div class="pcard-bottom">
+          <div class="pcard-price">₹849</div>
+          <button class="add-btn" onclick="addToCart(6)" title="Add to cart">+</button>
+        </div>
+      </div>
+    </div><div class="pcard">
+      <div class="pcard-img" style="background:#FDF0EB">
+        <span class="pcard-badge b-sale">SALE</span>
+        <div class="pcard-img-icon">🎀</div>
+        <div class="pcard-sub">Gifts</div>
+        <button class="pcard-wish" onclick="toggleWish(this)" title="Wishlist">🤍</button>
+      </div>
+      <div class="quick-view" onclick="openModal(7)">Quick View →</div>
+      <div class="pcard-info">
+        <div class="pcard-cat">Gifts</div>
+        <div class="pcard-name">Birthday Gift Box</div>
+        <div class="pcard-rating"><span class="stars">★★★★★</span><span class="rcount">4.9 (267)</span></div>
+        <div class="pcard-bottom">
+          <div class="pcard-price">₹1899<span class="pcard-orig">₹2299</span><span class="pcard-saving">-17%</span></div>
+          <button class="add-btn" onclick="addToCart(7)" title="Add to cart">+</button>
+        </div>
+      </div>
+    </div></div>
+  <div class="load-more-wrap">
+    <button class="btn-ghost" onclick="showToast('All products loaded!')">Load More Products</button>
+  </div>
+</section>
+
+<!-- FEATURE STRIP -->
+<div class="feature-strip">
+  <div class="feat-item">
+    <div class="feat-icon-wrap">🚀</div>
+    <div><div class="feat-title">Fast Delivery</div><div class="feat-desc">2–4 business days across India with live tracking</div></div>
+  </div>
+  <div class="feat-item">
+    <div class="feat-icon-wrap">↩️</div>
+    <div><div class="feat-title">Easy Returns</div><div class="feat-desc">7-day hassle-free return policy, no questions asked</div></div>
+  </div>
+  <div class="feat-item">
+    <div class="feat-icon-wrap">🔒</div>
+    <div><div class="feat-title">Secure Payments</div><div class="feat-desc">UPI, cards, wallets &amp; COD — 100% safe checkout</div></div>
+  </div>
+  <div class="feat-item">
+    <div class="feat-icon-wrap">💬</div>
+    <div><div class="feat-title">WhatsApp Support</div><div class="feat-desc">Real humans, 9 AM – 9 PM, every day of the week</div></div>
+  </div>
+</div>
+
+<!-- GIFTING -->
+<section class="gift-sec" id="gifts">
+  <div class="gift-blob"></div>
+  <div class="gift-grid">
+    <div>
+      <div class="gift-label">Gift Someone Special</div>
+      <h2 class="gift-h2">The art of giving<br><em>beautifully</em></h2>
+      <p class="gift-p">Every gift set is hand-assembled, wrapped in tissue paper, and sealed with a wax stamp. Add a personal note and we'll make their day unforgettable.</p>
+      <ul class="gift-list">
+        <li><span class="gift-check">✓</span> Gift wrapping with personalised note</li>
+        <li><span class="gift-check">✓</span> Express delivery for last-minute gifting</li>
+        <li><span class="gift-check">✓</span> Corporate bulk orders with custom branding</li>
+      </ul>
+      <a href="#products" class="btn-light">Shop All Gift Sets →</a>
+    </div>
+    <div class="gift-boxes">
+      <div class="gift-box gb1" onclick="addToCart(4)">
+        <div class="gift-box-icon">📚</div>
+        <div class="gift-box-name">Study Buddy Set</div>
+        <div class="gift-box-price">₹1,299</div>
+        <span class="gift-box-tag gt-pop">Popular</span>
+      </div>
+      <div class="gift-box gb2" onclick="addToCart(7)">
+        <div class="gift-box-icon">🎀</div>
+        <div class="gift-box-name">Birthday Box</div>
+        <div class="gift-box-price">₹1,899</div>
+        <span class="gift-box-tag gt-val">Best Value</span>
+      </div>
+      <div class="gift-box gb3" onclick="addToCart(4)">
+        <div class="gift-box-icon">🏢</div>
+        <div class="gift-box-name">Corporate Gift Pack — Customisable, MOQ: 20 pcs</div>
+        <div class="gift-box-price">From ₹499/pc</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOOKBOOK -->
+<section class="look-sec" id="look">
+  <div class="sec-label">Lookbook</div>
+  <h2 class="sec-h2">As seen on <em>Instagram</em></h2>
+  <div class="look-grid">
+    <div class="look-item li1">📓<div class="look-overlay">📸 View</div></div>
+    <div class="look-item li2">🖊️<div class="look-overlay">📸 View</div></div>
+    <div class="look-item li3">🍱<br>💧<div class="look-overlay">📸 View</div></div>
+    <div class="look-item li4">🎁<div class="look-overlay">📸 View</div></div>
+    <div class="look-item li5">☕<div class="look-overlay">📸 View</div></div>
+    <div class="look-item li6">📌<div class="look-overlay">📸 View</div></div>
+    <div class="look-item li7">🎀<div class="look-overlay">📸 View</div></div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testi-sec" id="about">
+  <div class="sec-label">Reviews</div>
+  <h2 class="sec-h2">What our customers <em>say</em></h2>
+  <div class="testi-grid">
+    <div class="tcard">
+      <div class="tcard-stars">★★★★★</div>
+      <p class="tcard-q">"Ordered the stationery set as a birthday gift — the packaging made my friend cry happy tears. Absolutely worth every rupee."</p>
+      <div class="tcard-author">
+        <div class="tcard-av tav1">👩</div>
+        <div><div class="tcard-name">Priya Mehta <span class="verified">✓ Verified</span></div><div class="tcard-meta">Mumbai · Ordered: Stationery Set</div></div>
+      </div>
+    </div>
+    <div class="tcard">
+      <div class="tcard-stars">★★★★★</div>
+      <p class="tcard-q">"The insulated lunchbox keeps my food warm for 6 full hours. I get compliments on the sage colour every single day at work!"</p>
+      <div class="tcard-author">
+        <div class="tcard-av tav2">👨</div>
+        <div><div class="tcard-name">Arjun Shah <span class="verified">✓ Verified</span></div><div class="tcard-meta">Ahmedabad · Ordered: Sage Lunchbox</div></div>
+      </div>
+    </div>
+    <div class="tcard">
+      <div class="tcard-stars">★★★★★</div>
+      <p class="tcard-q">"Super fast delivery and the quality is premium. My daughter won't use any other water bottle now. Repurchased 3 times!"</p>
+      <div class="tcard-author">
+        <div class="tcard-av tav3">👩</div>
+        <div><div class="tcard-name">Riya Patel <span class="verified">✓ Verified</span></div><div class="tcard-meta">Delhi · Ordered: Blush Bottle</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="nl-sec">
+  <div class="nl-inner">
+    <div class="nl-icon">💌</div>
+    <h2 class="nl-h2">Get ₹100 off your first order</h2>
+    <p class="nl-p">Subscribe for new arrivals, limited drops, and exclusive offers. We send 2 emails a month — no spam, ever.</p>
+    <div class="nl-form">
+      <input class="nl-input" type="email" placeholder="your@email.com" id="nlEmail">
+      <button class="nl-btn" onclick="subscribeNL()">Subscribe</button>
+    </div>
+    <div class="nl-note">🔒 Your email is safe with us. Unsubscribe anytime.</div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="f-logo"><span class="f-logo-dot"></span>Paperly</div>
+      <p class="f-desc">Stationery, gifts, lunchboxes &amp; bottles — thoughtfully curated for people who love beautiful everyday things. Made in India, shipped pan-India.</p>
+      <div class="f-socials">
+        <a class="f-social" href="#">📸</a>
+        <a class="f-social" href="#">🐦</a>
+        <a class="f-social" href="#">📌</a>
+        <a class="f-social" href="#">▶️</a>
+      </div>
+    </div>
+    <div>
+      <div class="f-col-h">Shop</div>
+      <ul class="f-links">
+        <li><a href="#">Stationery</a></li>
+        <li><a href="#">Gift Sets</a></li>
+        <li><a href="#">Lunchboxes</a></li>
+        <li><a href="#">Water Bottles</a></li>
+        <li><a href="#">New Arrivals</a></li>
+        <li><a href="#">Sale</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="f-col-h">Support</div>
+      <ul class="f-links">
+        <li><a href="#">Track My Order</a></li>
+        <li><a href="#">Returns &amp; Refunds</a></li>
+        <li><a href="#">FAQs</a></li>
+        <li><a href="#">WhatsApp Us</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="f-col-h">Company</div>
+      <ul class="f-links">
+        <li><a href="#">About Paperly</a></li>
+        <li><a href="#">Sustainability</a></li>
+        <li><a href="#">Corporate Orders</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Press</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="f-copy">© 2026 Paperly. Crafted with ♥ in India. GST: 24AAACP0000A1Z5</div>
+    <div class="f-payments">
+      <span class="f-pay">UPI</span>
+      <span class="f-pay">VISA</span>
+      <span class="f-pay">MC</span>
+      <span class="f-pay">PAYTM</span>
+      <span class="f-pay">COD</span>
+    </div>
+  </div>
+</footer>
+
+<!-- CART DRAWER -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-head">
+    <div class="cart-title-d">Your Cart 🛒</div>
+    <button class="cart-close-btn" onclick="toggleCart()">✕</button>
+  </div>
+  <div class="cart-body" id="cartBody"><div class="cart-empty-state"><div class="ces-icon">🛍️</div><div class="ces-txt">Your cart is empty</div><div class="ces-sub">Add something lovely!</div></div></div>
+  <div class="cart-foot" id="cartFoot" style="display:none">
+    <div class="cart-summary">
+      <div class="cs-row"><span>Subtotal</span><span id="cartSubtotal">₹0</span></div>
+      <div class="cs-row"><span>Shipping</span><span id="cartShip">₹49</span></div>
+      <div class="cs-row total"><span>Total</span><span id="cartTotal">₹0</span></div>
+    </div>
+    <button class="checkout-d" onclick="showToast('Redirecting to checkout…')">Proceed to Checkout 🔒</button>
+    <div class="cart-secure">🔒 Secure checkout · SSL encrypted</div>
+  </div>
+</div>
+
+<!-- QUICK VIEW MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal-box" id="modalBox">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-grid">
+      <div class="modal-img" id="modalImg"></div>
+      <div>
+        <div class="modal-cat" id="modalCat"></div>
+        <div class="modal-name" id="modalName"></div>
+        <div class="modal-rating">★★★★★ &nbsp;<span id="modalRev"></span></div>
+        <div class="modal-price"><span id="modalPrice"></span><span class="modal-orig" id="modalOrig"></span></div>
+        <div class="modal-desc" id="modalDesc"></div>
+        <div class="modal-qty-row">
+          <div class="mqty-wrap">
+            <button class="qty-btn" onclick="changeModalQty(-1)">−</button>
+            <span class="qty-num" id="modalQty">1</span>
+            <button class="qty-btn" onclick="changeModalQty(1)">+</button>
+          </div>
+          <button class="modal-add" id="modalAddBtn">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"><span class="toast-icon">✅</span><span id="toastMsg">Added to cart!</span></div>
+
+<!-- BACK TO TOP -->
+<button class="btt" id="btt" onclick="scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+// ── DATA ──
+const products = [
+  {id:0,name:'Wildflower Journal',cat:'Stationery',price:449,orig:null,badge:'new',icon:'📓',bg:'#EBF3EC',rating:4.8,reviews:214,desc:'A5 dot-grid journal with 200 GSM cream pages, lay-flat binding, and a botanical cover. Perfect for journaling, sketching, or planning.'},
+  {id:1,name:'Pastel Pen Set (6pc)',cat:'Stationery',price:299,orig:349,badge:'sale',icon:'🖊️',bg:'#FDF0EB',rating:4.7,reviews:389,desc:'Smooth-glide gel pens in 6 pastel shades. Archival ink, comfortable grip, refillable. A desk essential.'},
+  {id:2,name:'Sage Lunchbox 2-Tier',cat:'Lunchbox',price:899,orig:1099,badge:'hot',icon:'🍱',bg:'#D0E4D2',rating:4.9,reviews:631,desc:'Leak-proof stainless steel lunchbox with a sage powder-coat finish. Keeps food warm for 6 hours. Dishwasher safe.'},
+  {id:3,name:'Blush Water Bottle 750ml',cat:'Bottle',price:749,orig:null,badge:'new',icon:'💧',bg:'#F0C4B5',rating:4.8,reviews:298,desc:'Double-wall insulated stainless steel bottle. Keeps drinks cold 24h, hot 12h. Leakproof lid, gorgeous blush pink.'},
+  {id:4,name:'Study Buddy Gift Set',cat:'Gifts',price:1299,orig:1599,badge:'hot',icon:'🎁',bg:'#EDE3D5',rating:5.0,reviews:182,desc:'A curated set with a journal, pen set, sticky notes, and a desk calendar — gift-wrapped and personalised.'},
+  {id:5,name:'Mini Sticky Notes (8-pack)',cat:'Stationery',price:199,orig:null,badge:null,icon:'📌',bg:'#FFF5E0',rating:4.6,reviews:451,desc:'8 pads of pastel sticky notes in assorted sizes and colours. Strong adhesive, removable without residue.'},
+  {id:6,name:'Ceramic Coffee Tumbler',cat:'Bottle',price:849,orig:null,badge:'new',icon:'☕',bg:'#E4EEE5',rating:4.7,reviews:143,desc:'500ml ceramic-coated tumbler with a leakproof sipper lid. Fits in car cup holders. Microwave safe.'},
+  {id:7,name:'Birthday Gift Box',cat:'Gifts',price:1899,orig:2299,badge:'sale',icon:'🎀',bg:'#FDF0EB',rating:4.9,reviews:267,desc:'A luxurious birthday box with a journal, two pens, a scented candle, and a personalised wax-sealed note card.'},
+];
+
+let cart = [];
+let currentFilter = 'All';
+let currentSort = 'default';
+let modalQty = 1;
+let currentModalId = null;
+
+// ── LOADER ──
+window.addEventListener('load',()=>{
+  setTimeout(()=>{
+    document.getElementById('loader').classList.add('gone');
+    // Trigger hero reveals
+    document.querySelectorAll('.reveal').forEach((el,i)=>{
+      setTimeout(()=>el.classList.add('visible'),200+i*120);
+    });
+  },1500);
+});
+
+// ── SCROLL ──
+window.addEventListener('scroll',()=>{
+  const nav = document.getElementById('nav');
+  const pct = (window.scrollY/(document.body.scrollHeight-window.innerHeight))*100;
+  document.getElementById('progress').style.width = pct+'%';
+  nav.classList.toggle('scrolled',window.scrollY>50);
+  document.getElementById('btt').classList.toggle('visible',window.scrollY>400);
+  // Reveal on scroll
+  document.querySelectorAll('.reveal:not(.visible)').forEach(el=>{
+    if(el.getBoundingClientRect().top < window.innerHeight-80) el.classList.add('visible');
+  });
+});
+
+// ── MARQUEE ──
+const marqueeItems=['✏️ Stationery','🍱 Lunchboxes','💧 Bottles','🎁 Gift Sets','🌿 Eco-Friendly','⭐ 4.8 Rated','🚀 Ships pan-India','💌 Gift Wrapping','🔁 Easy Returns'];
+const track=document.getElementById('marquee');
+const doubled=[...marqueeItems,...marqueeItems,...marqueeItems,...marqueeItems];
+track.innerHTML=doubled.map(i=>`<span class="marquee-item">${i}<span class="marquee-dot">◆</span></span>`).join('');
+
+// ── PRODUCTS ──
+function getFiltered(){
+  let arr=currentFilter==='All'?[...products]:products.filter(p=>p.cat===currentFilter);
+  if(currentSort==='priceLow') arr.sort((a,b)=>a.price-b.price);
+  else if(currentSort==='priceHigh') arr.sort((a,b)=>b.price-a.price);
+  else if(currentSort==='rating') arr.sort((a,b)=>b.rating-a.rating);
+  return arr;
+}
+function renderProducts(){
+  const grid=document.getElementById('pgrid');
+  const arr=getFiltered();
+  grid.innerHTML=arr.map(p=>{
+    const saving=p.orig?Math.round((1-p.price/p.orig)*100):null;
+    return`<div class="pcard">
+      <div class="pcard-img" style="background:${p.bg}">
+        ${p.badge?`<span class="pcard-badge b-${p.badge}">${p.badge==='ltd'?'LIMITED':p.badge.toUpperCase()}</span>`:''}
+        <div class="pcard-img-icon">${p.icon}</div>
+        <div class="pcard-sub">${p.cat}</div>
+        <button class="pcard-wish" onclick="toggleWish(this)" title="Wishlist">🤍</button>
+      </div>
+      <div class="quick-view" onclick="openModal(${p.id})">Quick View →</div>
+      <div class="pcard-info">
+        <div class="pcard-cat">${p.cat}</div>
+        <div class="pcard-name">${p.name}</div>
+        <div class="pcard-rating"><span class="stars">★★★★★</span><span class="rcount">${p.rating} (${p.reviews})</span></div>
+        <div class="pcard-bottom">
+          <div class="pcard-price">₹${p.price}${p.orig?`<span class="pcard-orig">₹${p.orig}</span><span class="pcard-saving">-${saving}%</span>`:''}</div>
+          <button class="add-btn" onclick="addToCart(${p.id})" title="Add to cart">+</button>
+        </div>
+      </div>
+    </div>`}).join('');
+}
+function setFilter(btn,f){
+  document.querySelectorAll('.ftab').forEach(t=>t.classList.remove('on'));
+  btn.classList.add('on');
+  currentFilter=f; renderProducts();
+}
+function filterByKey(f){
+  currentFilter=f;
+  document.querySelectorAll('.ftab').forEach(t=>{t.classList.remove('on');if(t.textContent===f)t.classList.add('on');});
+  renderProducts();
+  document.getElementById('products').scrollIntoView({behavior:'smooth'});
+}
+function sortProducts(v){currentSort=v;renderProducts();}
+function toggleWish(btn){btn.textContent=btn.textContent==='🤍'?'❤️':'🤍';}
+
+// ── CART ──
+function addToCart(id){
+  const p=products[id];
+  const existing=cart.find(c=>c.id===id);
+  if(existing) existing.qty++;
+  else cart.push({...p,qty:1});
+  updateCartUI();
+  showToast(`${p.icon} ${p.name} added to cart!`);
+}
+function removeFromCart(id){cart=cart.filter(c=>c.id!==id);updateCartUI();}
+function changeQty(id,delta){
+  const item=cart.find(c=>c.id===id);
+  if(item){item.qty+=delta;if(item.qty<=0)removeFromCart(id);}
+  updateCartUI();
+}
+function updateCartUI(){
+  const total=cart.reduce((s,c)=>s+c.qty,0);
+  document.getElementById('cartBadge').textContent=total;
+  const body=document.getElementById('cartBody');
+  const foot=document.getElementById('cartFoot');
+  if(cart.length===0){
+    body.innerHTML=`<div class="cart-empty-state"><div class="ces-icon">🛍️</div><div class="ces-txt">Your cart is empty</div><div class="ces-sub">Add something lovely!</div></div>`;
+    foot.style.display='none';
+  } else {
+    body.innerHTML=cart.map(c=>`
+      <div class="cart-item-d">
+        <div class="ci-img">${c.icon}</div>
+        <div class="ci-info">
+          <div class="ci-name">${c.name}</div>
+          <div class="ci-price">₹${c.price}</div>
+          <div class="ci-qty">
+            <button class="qty-btn" onclick="changeQty(${c.id},-1)">−</button>
+            <span class="qty-num">${c.qty}</span>
+            <button class="qty-btn" onclick="changeQty(${c.id},1)">+</button>
+          </div>
+        </div>
+        <button class="ci-del" onclick="removeFromCart(${c.id})">✕</button>
+      </div>`).join('');
+    const sub=cart.reduce((s,c)=>s+c.price*c.qty,0);
+    const ship=sub>=799?0:49;
+    document.getElementById('cartSubtotal').textContent='₹'+sub;
+    document.getElementById('cartShip').textContent=ship===0?'FREE':'₹'+ship;
+    document.getElementById('cartTotal').textContent='₹'+(sub+ship);
+    foot.style.display='block';
+  }
+}
+function toggleCart(){
+  document.getElementById('cartOverlay').classList.toggle('open');
+  document.getElementById('cartDrawer').classList.toggle('open');
+}
+
+// ── MODAL ──
+function openModal(id){
+  const p=products[id];
+  currentModalId=id; modalQty=1;
+  document.getElementById('modalImg').textContent=p.icon;
+  document.getElementById('modalImg').style.fontSize='6rem';
+  document.getElementById('modalCat').textContent=p.cat;
+  document.getElementById('modalName').textContent=p.name;
+  document.getElementById('modalRev').textContent=`${p.rating} · ${p.reviews} reviews`;
+  document.getElementById('modalPrice').textContent='₹'+p.price;
+  document.getElementById('modalOrig').textContent=p.orig?'₹'+p.orig:'';
+  document.getElementById('modalDesc').textContent=p.desc;
+  document.getElementById('modalQty').textContent=1;
+  document.getElementById('modalAddBtn').onclick=()=>{for(let i=0;i<modalQty;i++)addToCart(id);closeModal();};
+  document.getElementById('modalOverlay').classList.add('open');
+}
+function closeModal(e){
+  if(!e||e.target===document.getElementById('modalOverlay'))
+    document.getElementById('modalOverlay').classList.remove('open');
+}
+function changeModalQty(d){
+  modalQty=Math.max(1,modalQty+d);
+  document.getElementById('modalQty').textContent=modalQty;
+}
+
+// ── TOAST ──
+let toastTimer;
+function showToast(msg){
+  clearTimeout(toastTimer);
+  document.getElementById('toastMsg').textContent=msg;
+  document.getElementById('toast').classList.add('show');
+  toastTimer=setTimeout(()=>document.getElementById('toast').classList.remove('show'),2600);
+}
+
+// ── NEWSLETTER ──
+function subscribeNL(){
+  const v=document.getElementById('nlEmail').value;
+  if(!v||!v.includes('@')){showToast('⚠️ Please enter a valid email');return;}
+  showToast('🎉 Subscribed! Your ₹100 coupon is on its way.');
+  document.getElementById('nlEmail').value='';
+}
+
+// ── INIT ──
+renderProducts();
+updateCartUI();
+</script>
+
+
+</body></html>
